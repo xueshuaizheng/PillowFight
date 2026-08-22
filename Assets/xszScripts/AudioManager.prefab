@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &9051091098996595335
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3044844740467251584}
+  - component: {fileID: 2091484154575040644}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3044844740467251584
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9051091098996595335}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 11.279563, y: 4.6712723, z: -6.8295135}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2091484154575040644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9051091098996595335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d90d655d0735ed44a042bd3552e9485, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  backgroundMusic: {fileID: 8300000, guid: 0d0b323d817b37847aa61e8407e36e8f, type: 3}
+  resultMusic: {fileID: 8300000, guid: 024b788be9e643e4386c7cca722d3d07, type: 3}
+  finalResultMusic: {fileID: 8300000, guid: 85f34768de2c5e745914407047a08144, type: 3}
+  resultMusicSceneNames:
+  - RoundSummaryScene
+  - EndScene
+  finalResultMusicSceneNames:
+  - EndScene
+  buttonMoveClip: {fileID: 8300000, guid: 8d3b2cbcd584c6249b01cfa32e9152e3, type: 3}
+  buttonClickClip: {fileID: 8300000, guid: a09301fc63e4ea04dbcd9f8104dfff4c, type: 3}
+  confirmRoleClip: {fileID: 8300000, guid: be45450d675ae5d4a9a28437ddcdf8b0, type: 3}
+  pickupPillowClip: {fileID: 8300000, guid: c72a0984d61cd684b9da2cc89f5934f5, type: 3}
+  throwPillowClips:
+  - {fileID: 8300000, guid: 75b66656fc46ab343aa1299cc1e7602d, type: 3}
+  meleePillowClip: {fileID: 8300000, guid: 75b66656fc46ab343aa1299cc1e7602d, type: 3}
+  sprayMenuClip: {fileID: 8300000, guid: 8d3b2cbcd584c6249b01cfa32e9152e3, type: 3}
+  sprayClip: {fileID: 8300000, guid: 4cdc098186de9384c8a57f735d65003c, type: 3}
+  hitClip: {fileID: 8300000, guid: e285a47e1ba53bd4ca3bc01a6d3a0bc6, type: 3}
+  deathClip: {fileID: 8300000, guid: d0b8a3fa49ab6a543b56ce8888ab2269, type: 3}
+  musicVolume: 0.45
+  sfxVolume: 0.9
+  throwCooldown: 0.08
+  pickupCooldown: 0.08
+  meleeCooldown: 0.08
+  sprayMenuCooldown: 0.08
+  sprayCooldown: 0.08

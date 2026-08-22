@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &513118286495794112
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4712052470873302293}
+  - component: {fileID: 5276820678764366423}
+  m_Layer: 0
+  m_Name: PillowSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4712052470873302293
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513118286495794112}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.48666143, y: 0.083957195, z: -0.10327625}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5276820678764366423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513118286495794112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27cd434efd69ee74ba23e3ed636eca10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnStages:
+  - maxScoreThreshold: 0
+    spawnInterval: 10
+    spawnCount: 1
+    effectChance: 0.3
+  - maxScoreThreshold: 2
+    spawnInterval: 12
+    spawnCount: 1
+    effectChance: 0.5
+  - maxScoreThreshold: 4
+    spawnInterval: 15
+    spawnCount: 1
+    effectChance: 0.7
+  - maxScoreThreshold: 7
+    spawnInterval: 20
+    spawnCount: 1
+    effectChance: 0.9
+  pillowPrefab: {fileID: 3036811541214411496, guid: 0b20534d8dfb2024ca4257f566d60fc5, type: 3}
+  snowTrailPrefab: {fileID: 4401353970921936519, guid: ae09c5805f98e7d4f839b9bfd962f953, type: 3}
+  snowTrailMaterial: {fileID: 2100000, guid: 17cce742a0573cb45b2d94a3ca7d7905, type: 2}
+  freezeVFXPrefab: {fileID: 919132149155446097, guid: 88dd5118bec4ceb4b87c0c502d6e86d1, type: 3}
+  smokeBurstPrefab: {fileID: 4401353970921936519, guid: ae09c5805f98e7d4f839b9bfd962f953, type: 3}
+  smokeBurstMaterial: {fileID: 2100000, guid: ba9b75b7ed5c35e428e23402e5263417, type: 2}
+  spawnRadius: 300
+  spawnHeight: 75

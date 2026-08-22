@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: T_Animator
+  m_Controller: {fileID: 9100000, guid: 6b847666fc30cc34daf1c5578543bfff, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: 17e4679a288d01e4e95662dfdf33c81f,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: d6721f895f7e3f64abeb30781cbb7bce,
+      type: 3}
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: 5596611961828e847ab1552938d03be4,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: f7cd939ab8dd2de4a8f20278ee2645e6,
+      type: 3}
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: c2af3d811e2662446b8139a7842d3621,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: e29c7e2d6d4eb114db076f15eb0ee06f,
+      type: 3}
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: 131778d33a6570b4bbfdd4aed6083fb0,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: 513a1c8a9d75a4f449b920342c74bb88,
+      type: 3}
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: f0dafc67b4201154782e41c811bf1c74,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: b6dbd766a0c80314c8fc12006b68dfe7,
+      type: 3}
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: d77194d8d5249974bab7437efae1e91d,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: 8c0f5fd6c4a8a144c8ab558bab94aa13,
+      type: 3}
+  - m_OriginalClip: {fileID: -203655887218126122, guid: d9ba94576b268374881cb1fcd002cc0a,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: 862d4c215e3a93e4fa68ecb50a3d7927,
+      type: 3}
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: cdc3d6733610b074884dcf2994cef5c6,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: 824770e797cc81e46ac6091dec8bacf5,
+      type: 3}

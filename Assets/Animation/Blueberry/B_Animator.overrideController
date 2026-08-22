@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: B_Animator
+  m_Controller: {fileID: 9100000, guid: 6b847666fc30cc34daf1c5578543bfff, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: d77194d8d5249974bab7437efae1e91d,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: d2f8b1bb7543f954e9f7d2fd11a1dbca,
+      type: 3}
+  - m_OriginalClip: {fileID: -203655887218126122, guid: d9ba94576b268374881cb1fcd002cc0a,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: 030a0d9ad4dae974e892dd69b0d64bd9,
+      type: 3}
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: 131778d33a6570b4bbfdd4aed6083fb0,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: b4cf9b6f19a6506419f5fbbd3b8ffeb6,
+      type: 3}
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: 17e4679a288d01e4e95662dfdf33c81f,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: 015b43add76777b40bfc8d1453e985ab,
+      type: 3}
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: c2af3d811e2662446b8139a7842d3621,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: 41df351d52bc3be449ab94719a5aa8be,
+      type: 3}
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: 5596611961828e847ab1552938d03be4,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: c5924ab53e7bd8a4c926cf9ec9b21562,
+      type: 3}
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: cdc3d6733610b074884dcf2994cef5c6,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: 8632879fd3866e34690af0d117e08e98,
+      type: 3}
+  - m_OriginalClip: {fileID: 1827226128182048838, guid: f0dafc67b4201154782e41c811bf1c74,
+      type: 3}
+    m_OverrideClip: {fileID: 1827226128182048838, guid: 432e46b29f7b69f43b32b2a0c58e736d,
+      type: 3}

@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 88bb5c6efa8bce543ac98bb4bc88a6be
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - freezeVFXPrefab: {fileID: 919132149155446097, guid: 88dd5118bec4ceb4b87c0c502d6e86d1,
+      type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
