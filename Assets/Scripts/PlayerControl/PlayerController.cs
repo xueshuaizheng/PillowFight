@@ -10,11 +10,11 @@ public class PlayerController : MonoBehaviour
 
     private InputAction _moveAction;
     private InputAction _targetAction;
-    private InputAction _shootAction;     // Ó³ÉäÎª£ºÍ¶ÖÀÕíÍ· (ÊÖ±ú Y ¼ü)
-    private InputAction _pickAction;      // Ó³ÉäÎª£º¼ñÆğÕíÍ· (ÊÖ±ú RT ¼ü)
-    private InputAction _sprintAction;    // Ó³ÉäÎª£º¼ÓËÙ³å´Ì (ÊÖ±ú B ¼ü)
-    private InputAction _meleeAction;     // Ó³ÉäÎª£º½üÕ½ÅÄ´ò (ÊÖ±ú X ¼ü)
-    private InputAction _sprayMenuAction; // Ó³ÉäÎª£ºÅçÆáÂÖÅÌ (ÊÖ±ú RB ¼ü)
+    private InputAction _shootAction;     // æ˜ å°„ä¸ºï¼šæŠ•æ·æ•å¤´ (æ‰‹æŸ„ Y é”®)
+    private InputAction _pickAction;      // æ˜ å°„ä¸ºï¼šæ¡èµ·æ•å¤´ (æ‰‹æŸ„ RT é”®)
+    private InputAction _sprintAction;    // æ˜ å°„ä¸ºï¼šåŠ é€Ÿå†²åˆº (æ‰‹æŸ„ B é”®)
+    private InputAction _meleeAction;     // æ˜ å°„ä¸ºï¼šè¿‘æˆ˜æ‹æ‰“ (æ‰‹æŸ„ X é”®)
+    private InputAction _sprayMenuAction; // æ˜ å°„ä¸ºï¼šå–·æ¼†è½®ç›˜ (æ‰‹æŸ„ RB é”®)
 
     [Header("Freeze State")]
     public bool isFrozen = false;
@@ -42,33 +42,33 @@ public class PlayerController : MonoBehaviour
 
         _moveAction = actions.FindAction("Move", throwIfNotFound: false);
         _targetAction = actions.FindAction("Target", throwIfNotFound: false);
-        _shootAction = actions.FindAction("Shoot", throwIfNotFound: false); // Í¶ÖÀ
-        _pickAction = actions.FindAction("Pick", throwIfNotFound: false);   // Ê°È¡
+        _shootAction = actions.FindAction("Shoot", throwIfNotFound: false); // æŠ•æ·
+        _pickAction = actions.FindAction("Pick", throwIfNotFound: false);   // æ‹¾å–
         _sprintAction = actions.FindAction("Sprint", throwIfNotFound: false);
         _meleeAction = actions.FindAction("Melee", throwIfNotFound: false) ?? actions.FindAction("Attack", throwIfNotFound: false);
         _sprayMenuAction = actions.FindAction("SprayMenu", throwIfNotFound: false);
 
-        // ==================¡¾ºËĞÄĞŞ¸´£º¶ÀÁ¢°´¼üÊÂ¼şÁ÷°ó¶¨¡¿==================
+        // ==================ã€æ ¸å¿ƒä¿®å¤ï¼šç‹¬ç«‹æŒ‰é”®äº‹ä»¶æµç»‘å®šã€‘==================
 
-        // 1. Í¶ÖÀ¶¯×÷ (ÊÖ±ú Y ¼ü)£º°´ÏÂË²¼äÁ¢¿ÌÍ¨Öª¶¯»­»ú£¬¾Ü¾øµÈ´ıËÉ¿ªĞÅºÅ
+        // 1. æŠ•æ·åŠ¨ä½œ (æ‰‹æŸ„ Y é”®)ï¼šæŒ‰ä¸‹ç¬é—´ç«‹åˆ»é€šçŸ¥åŠ¨ç”»æœºï¼Œæ‹’ç»ç­‰å¾…æ¾å¼€ä¿¡å·
         if (_shootAction != null)
         {
             _shootAction.started += OnShootStarted;
         }
 
-        // 2. Ê°È¡¶¯×÷ (ÊÖ±ú RT ¼ü)£º°´ÏÂË²¼ä´¥·¢·¶Î§Ë÷µĞÊ°È¡
+        // 2. æ‹¾å–åŠ¨ä½œ (æ‰‹æŸ„ RT é”®)ï¼šæŒ‰ä¸‹ç¬é—´è§¦å‘èŒƒå›´ç´¢æ•Œæ‹¾å–
         if (_pickAction != null)
         {
             _pickAction.started += OnPickStarted;
         }
 
-        // 3. ½üÕ½¶¯×÷ (ÊÖ±ú X ¼ü)£º°´ÏÂË²¼ä´¥·¢½üÕ½ÉÈĞÎÅĞ¶¨
+        // 3. è¿‘æˆ˜åŠ¨ä½œ (æ‰‹æŸ„ X é”®)ï¼šæŒ‰ä¸‹ç¬é—´è§¦å‘è¿‘æˆ˜æ‰‡å½¢åˆ¤å®š
         if (_meleeAction != null)
         {
             _meleeAction.started += OnMeleeStarted;
         }
 
-        // 4. ÒÆ¶¯¡¢Ãé×¼¡¢¼ÓËÙ¡¢ÅçÆáÎ¬³ÖÔ­Ñù
+        // 4. ç§»åŠ¨ã€ç„å‡†ã€åŠ é€Ÿã€å–·æ¼†ç»´æŒåŸæ ·
         if (_moveAction != null) { _moveAction.performed += OnMove; _moveAction.canceled += OnMove; }
         if (_targetAction != null) { _targetAction.performed += OnTarget; _targetAction.canceled += OnTarget; }
         if (_sprintAction != null) { _sprintAction.started += OnSprint; _sprintAction.canceled += OnSprint; }
@@ -112,27 +112,37 @@ public class PlayerController : MonoBehaviour
         if (isFrozen) return;
         if (!IsInputAllowedForThisPlayer(context)) return;
         Vector2 raw = context.ReadValue<Vector2>();
-        Vector2 aim = (_isKeyboardProfile && context.control.device is Mouse) ? (raw - new Vector2(Screen.width * 0.5f, Screen.height * 0.5f)).normalized : raw;
+        // The gameplay world axes face opposite to screen-space mouse axes.
+        // Reverse both components so the character faces and throws toward
+        // the cursor instead of 180 degrees away from it.
+        Vector2 aim = (_isKeyboardProfile && context.control.device is Mouse)
+            ? ConvertMousePositionToAim(raw, new Vector2(Screen.width, Screen.height))
+            : raw;
         EventManager.instance?.TriggerOnPlayerTarget(aim, _boundDeviceId);
     }
 
-    // ¡¾ĞŞ¸Äµã¡¿£º°´ÏÂÍ¶ÖÀ¼ü(Y)Ê±Ö±½Ó´¥·¢ OnPlayerThrow ¹ã²¥
+    public static Vector2 ConvertMousePositionToAim(Vector2 mousePosition, Vector2 screenSize)
+    {
+        return (screenSize * 0.5f - mousePosition).normalized;
+    }
+
+    // ã€ä¿®æ”¹ç‚¹ã€‘ï¼šæŒ‰ä¸‹æŠ•æ·é”®(Y)æ—¶ç›´æ¥è§¦å‘ OnPlayerThrow å¹¿æ’­
     private void OnShootStarted(InputAction.CallbackContext context)
     {
         if (isFrozen) return;
         if (!IsInputAllowedForThisPlayer(context)) return;
 
-        Debug.Log($"[ÊäÈë¿ØÖÆ] Íæ¼Ò {_boundDeviceId} °´ÏÂ Y ¼ü£¬ÉêÇëÍ¶ÖÀÕíÍ·¡£");
+        Debug.Log($"[è¾“å…¥æ§åˆ¶] ç©å®¶ {_boundDeviceId} æŒ‰ä¸‹ Y é”®ï¼Œç”³è¯·æŠ•æ·æ•å¤´ã€‚");
         EventManager.instance?.TriggerOnPlayerThrow(_boundDeviceId);
     }
 
-    // ¡¾ĞŞ¸Äµã¡¿£º°´ÏÂÊ°È¡¼ü(RT)Ê±´¥·¢ OnPlayerPickForPlayer ¹ã²¥
+    // ã€ä¿®æ”¹ç‚¹ã€‘ï¼šæŒ‰ä¸‹æ‹¾å–é”®(RT)æ—¶è§¦å‘ OnPlayerPickForPlayer å¹¿æ’­
     private void OnPickStarted(InputAction.CallbackContext context)
     {
         if (isFrozen) return;
         if (!IsInputAllowedForThisPlayer(context)) return;
 
-        Debug.Log($"[ÊäÈë¿ØÖÆ] Íæ¼Ò {_boundDeviceId} °´ÏÂ RT ¼ü£¬ÉêÇëÊ°È¡ÕíÍ·¡£");
+        Debug.Log($"[è¾“å…¥æ§åˆ¶] ç©å®¶ {_boundDeviceId} æŒ‰ä¸‹ RT é”®ï¼Œç”³è¯·æ‹¾å–æ•å¤´ã€‚");
         EventManager.instance?.TriggerOnPlayerPickForPlayer(_boundDeviceId);
     }
 
@@ -148,7 +158,7 @@ public class PlayerController : MonoBehaviour
         if (isFrozen) return;
         if (!IsInputAllowedForThisPlayer(context)) return;
 
-        Debug.Log($"[ÊäÈë¿ØÖÆ] Íæ¼Ò {_boundDeviceId} °´ÏÂ X ¼ü£¬´¥·¢½üÕ½ÅÄ»÷¡£");
+        Debug.Log($"[è¾“å…¥æ§åˆ¶] ç©å®¶ {_boundDeviceId} æŒ‰ä¸‹ X é”®ï¼Œè§¦å‘è¿‘æˆ˜æ‹å‡»ã€‚");
         EventManager.instance?.TriggerOnPlayerMelee(_boundDeviceId);
     }
 

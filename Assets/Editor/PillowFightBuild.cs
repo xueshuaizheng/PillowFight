@@ -69,6 +69,11 @@ public static class PillowFightBuild
                 throw new InvalidOperationException($"Gamepad binding is missing: {path}");
         }
 
+        Vector2 rightSideMouseAim = PlayerController.ConvertMousePositionToAim(
+            new Vector2(900f, 500f), new Vector2(1000f, 1000f));
+        if (rightSideMouseAim.x >= 0f)
+            throw new InvalidOperationException("Mouse aim direction regression: screen/world conversion is reversed.");
+
         Debug.Log("[PillowFight] VALIDATION PASSED: scenes and hybrid input bindings are ready.");
     }
 
