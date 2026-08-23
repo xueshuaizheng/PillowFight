@@ -38,3 +38,6 @@ Desktop.ini
 # Local encryption material (do not publish)
 Assets/UOSLauncherEncrypt/
 Assets/UOSLauncherEncrypt.meta
+
+# Packaged release artifact (published through GitHub Releases)
+/PillowFight-Windows.zip

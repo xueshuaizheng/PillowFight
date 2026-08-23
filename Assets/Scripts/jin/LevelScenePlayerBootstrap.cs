@@ -29,8 +29,8 @@ public class LevelScenePlayerBootstrap : MonoBehaviour
             return;
         }
 
-        // 稳定顺序：按 deviceId 排序后分配槽位 1..N
-        var ordered = GameData.players.OrderBy(kv => kv.Key).ToList();
+        // Keep the same player ordering chosen in the lobby.
+        var ordered = GameData.players.OrderBy(kv => kv.Value.playerNumber).ToList();
         int slot = 0;
 
         foreach (var kv in ordered)
@@ -68,6 +68,14 @@ public class LevelScenePlayerBootstrap : MonoBehaviour
             {
                 if (pi.user.valid) pi.user.UnpairDevices();
                 InputUser.PerformPairingWithDevice(info.device, user: pi.user);
+
+                // Keyboard and mouse form one local-player profile. Joining is
+                // initiated by the keyboard, so pair the mouse explicitly too.
+                if (info.isKeyboard && Mouse.current != null && Mouse.current.added)
+                {
+                    InputUser.PerformPairingWithDevice(Mouse.current, user: pi.user);
+                }
+
                 pi.ActivateInput();
             }
 

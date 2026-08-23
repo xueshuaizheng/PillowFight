@@ -24,13 +24,22 @@ public class LobbyPlayer : MonoBehaviour
     [Header("角色头像库")]
     public Sprite[] characterSprites;
     private bool canChange = true;
+    private float readyInputAllowedAt;
 
     void Start()
     {
         PlayerInput pInput = GetComponent<PlayerInput>();
+        if (pInput == null || pInput.devices.Count == 0)
+        {
+            Debug.LogError("LobbyPlayer requires a PlayerInput with a paired device.");
+            enabled = false;
+            return;
+        }
+
         myPlayerIndex = pInput.playerIndex;
         myDevice = pInput.devices[0];
         myDeviceId = myDevice.deviceId;
+        readyInputAllowedAt = Time.unscaledTime + 0.35f;
 
         isUsingKeyboard = myDevice is Keyboard;
         isUsingGamepad = myDevice is Gamepad;
@@ -82,6 +91,9 @@ public class LobbyPlayer : MonoBehaviour
     // ====== 【核心修改】每个人自己按准备 ======
     void OnJoin()
     {
+        // Do not let the same button press both join and instantly ready a player.
+        if (Time.unscaledTime < readyInputAllowedAt) return;
+
         // 如果还没准备，就执行准备逻辑
         if (!isReady)
         {

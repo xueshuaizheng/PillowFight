@@ -71,6 +71,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement; 
+using UnityEngine.InputSystem;
 
 public class LobbyManager : MonoBehaviour
 {
@@ -90,6 +91,50 @@ public class LobbyManager : MonoBehaviour
         GameData.CleanLobby(); 
     }
 
+    void Update()
+    {
+        // The scene's serialized Join Action can become stale when the input
+        // asset is regenerated. Keep joining deterministic at runtime.
+        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            TryJoinDevice(Keyboard.current);
+        }
+
+        foreach (Gamepad gamepad in Gamepad.all)
+        {
+            if (gamepad.leftShoulder.wasPressedThisFrame)
+                TryJoinDevice(gamepad);
+        }
+    }
+
+    private void TryJoinDevice(InputDevice device)
+    {
+        if (device == null || IsDeviceAlreadyJoined(device)) return;
+
+        PlayerInputManager manager = PlayerInputManager.instance;
+        if (manager == null)
+        {
+            Debug.LogError("LobbyManager could not find PlayerInputManager.");
+            return;
+        }
+
+        if (manager.maxPlayerCount > 0 && PlayerInput.all.Count >= manager.maxPlayerCount) return;
+        manager.JoinPlayer(pairWithDevice: device);
+    }
+
+    private static bool IsDeviceAlreadyJoined(InputDevice device)
+    {
+        foreach (PlayerInput playerInput in PlayerInput.all)
+        {
+            foreach (InputDevice pairedDevice in playerInput.devices)
+            {
+                if (pairedDevice.deviceId == device.deviceId) return true;
+            }
+        }
+
+        return false;
+    }
+
     public void RegisterPlayer(LobbyPlayer player)
     {
         if (!activePlayers.Contains(player))
@@ -104,10 +149,11 @@ public class LobbyManager : MonoBehaviour
         // 如果房间里根本没人，直接不管
         if (activePlayers.Count == 0) return;
 
-        // --[加入点] 人数门槛：必须「大于 2 人」（即至少 3 名玩家）才能发车。若需「至少 2 人」请改为 activePlayers.Count < 2
-        if (activePlayers.Count <= 2)
+        // PillowFight supports a keyboard player and a gamepad player.
+        // Require two joined players before allowing the match to start.
+        if (activePlayers.Count < 2)
         {
-            Debug.Log("人数须大于 2（至少 3 名玩家）才能开始游戏。");
+            Debug.Log("至少需要 2 名玩家才能开始游戏。");
             return;
         }
 

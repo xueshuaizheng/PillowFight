@@ -5,7 +5,7 @@ PillowFight 是一款使用 Unity 制作的本地多人派对对战游戏。玩�
 ## 游戏玩法
 
 1. 在大厅加入游戏并选择角色。
-2. 所有玩家确认准备后进入竞技场；当前规则要求至少 3 名玩家参加。
+2. 至少 2 名玩家加入；两名或以上玩家全部确认准备后进入竞技场。
 3. 在场地中移动并拾取刷新的枕头。
 4. 使用枕头近战攻击，或瞄准后将枕头投向对手。
 5. 注意火焰等场地危险，它们也会造成伤害。
@@ -35,22 +35,34 @@ PillowFight 是一款使用 Unity 制作的本地多人派对对战游戏。玩�
 
 ## 操作方式
 
-推荐每名玩家使用独立手柄。
+支持键盘鼠标与手柄混合游玩。推荐一名玩家使用键盘鼠标，另一名玩家使用独立手柄；也可以连接多个手柄。
 
-| 操作 | 手柄按键 |
-| --- | --- |
-| 移动 | 左摇杆 |
-| 瞄准 | 右摇杆 |
-| 投掷枕头 | Y / 上方按键 |
-| 拾取枕头 | RT / 右扳机 |
-| 近战挥击 | X / 左侧按键 |
-| 加速移动 | B / 右侧按键 |
-| 喷漆菜单 | RB / 右肩键 |
-| 加入或确认准备 | LB / 左肩键 |
+| 操作 | 键盘鼠标 | 手柄 |
+| --- | --- | --- |
+| 移动 | WASD | 左摇杆 |
+| 瞄准 | 鼠标 | 右摇杆 |
+| 投掷枕头 | 鼠标左键 | Y / 上方按键 |
+| 拾取枕头 | E | RT / 右扳机 |
+| 近战挥击 | Q | X / 左侧按键 |
+| 加速移动 | 左 Shift | B / 右侧按键 |
+| 喷漆菜单 | F | RB / 右肩键 |
+| 加入或确认准备 | Space | LB / 左肩键 |
 
-项目输入配置也包含部分键盘按键（WASD、Space、Left Shift），但完整多人游玩建议使用手柄。
+加入大厅后请再次按 Space 或 LB 确认准备。首次加入按键不会立即将玩家锁定为 Ready。
 
-## 运行项目
+## 下载并游玩
+
+不需要安装 Unity：
+
+1. 前往 [GitHub Releases](https://github.com/451411308-ctrl/PillowFight/releases/latest)。
+2. 下载 `PillowFight-Windows.zip`。
+3. 完整解压 ZIP，不能只把 EXE 单独拖出来。
+4. 运行 `PillowFight.exe`。
+5. Windows 首次运行若显示安全提示，请核对下载来源后选择继续运行。
+
+系统要求：Windows 10/11 64 位，建议连接至少一个兼容手柄进行双人游戏。
+
+## 从源码运行
 
 ### 环境要求
 
@@ -62,9 +74,10 @@ PillowFight 是一款使用 Unity 制作的本地多人派对对战游戏。玩�
 
 1. 使用 Unity Hub 添加并打开本项目。
 2. 等待 Unity 完成资源导入和脚本编译。
-3. 在 Build Settings 中加入游戏流程所需的 `MainMenuScene`、`StoryScene`、`LobbyScene`、`LevelScene`、`RoundSummaryScene` 和 `EndScene`。
-4. 打开 `Assets/Scenes/MainMenuScene.unity`。
-5. 点击 Unity 编辑器顶部的 Play 按钮运行游戏。
+3. 构建场景已配置完成，打开 `Assets/Scenes/MainMenuScene.unity`。
+4. 点击 Unity 编辑器顶部的 Play 按钮运行游戏。
+
+如需重新生成 Windows 版本，在 Unity 菜单中选择 `PillowFight > Build Windows`。
 
 ## 主要流程
 
@@ -72,4 +85,4 @@ PillowFight 是一款使用 Unity 制作的本地多人派对对战游戏。玩�
 
 ## 技术说明
 
-项目使用 Unity、C#、新输入系统、URP、TextMesh Pro 和本地多设备玩家管理实现。`Library`、`Logs`、`UserSettings` 等 Unity 自动生成目录已通过 `.gitignore` 排除，不需要提交到版本库。
+项目使用 Unity、C#、新输入系统、URP、TextMesh Pro 和本地多设备玩家管理实现。项目包含场景与混合输入校验工具，以及键盘 + 虚拟手柄大厅冒烟测试。`Library`、`Logs`、`Builds`、`UserSettings` 等自动生成目录不会进入源码仓库；可游玩的构建版本通过 GitHub Releases 提供。
